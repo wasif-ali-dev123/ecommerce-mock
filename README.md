@@ -20,7 +20,7 @@ supplied Figma file.
 Requires Node 22.12+, 24 or 26+ (see `.nvmrc`).
 
 ```bash
-git clone <repo-url> && cd <repo-folder>
+git clone https://github.com/wasif-ali-dev123/ecommerce-mock.git && cd ecommerce-mock
 npm ci
 npm run dev        # http://localhost:5173
 npm test
