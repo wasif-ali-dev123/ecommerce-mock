@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens taken from the Figma file (Bundle Builder page).
+ *
+ * Layout modes map 1:1 onto the Figma frames:
+ *   base       < 768px      "iPhone 13 & 14 - 35"   (390px reference)
+ *   tab:       768–1199px   "Frame 1736" – suggested tablet layout
+ *   xl:        >= 1200px    "Frame 1735" – desktop
+ * `md:` (>= 768px) holds what tablet and desktop share.
+ */
+@theme {
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: initial;
+  --breakpoint-xl: 75rem;
+  --breakpoint-2xl: initial;
+
+  /* Typefaces: one family per Figma weight so nothing is synthesised. */
+  --font-*: initial;
+  --font-g400: "Gilroy-Regular", "Gilroy", "Avenir Next", "Segoe UI", sans-serif;
+  --font-g500: "Gilroy-Medium", "Gilroy", "Avenir Next", "Segoe UI", sans-serif;
+  --font-g600: "Gilroy-SemiBold", "Gilroy", "Avenir Next", "Segoe UI", sans-serif;
+  --font-g700: "Gilroy-Bold", "Gilroy", "Avenir Next", "Segoe UI", sans-serif;
+  --font-g400i: "Gilroy-RegularItalic", "Gilroy", "Avenir Next", "Segoe UI", sans-serif;
+  --font-checkout: "TT Norms Pro", "Avenir Next", "Segoe UI", sans-serif;
+
+  /* Colour */
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-surface: #edf4ff;
+  --color-ink: #1f1f1f;
+  --color-ink-muted: rgb(31 31 31 / 75%);
+  --color-obsidian: #0b0d10;
+  --color-label: #484848;
+  --color-secondary: #575757;
+  --color-gray-600: #6f7882;
+  --color-gray-500: #a8b2bd;
+  --color-gray-400: #ced6de;
+  --color-gray-300: #e6ebf0;
+  --color-gray-200: #f0f4f7;
+  --color-control-required: #f1f1f2;
+  --color-brand: #4e2fd2;
+  --color-brand-border: rgb(78 47 210 / 70%);
+  --color-strike: #d8392b;
+  --color-savings: #0aa288;
+  --color-savings-tint: rgb(29 240 187 / 4%);
+
+  /* Type */
+  --text-*: initial;
+  --text-2xs: 10px;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-checkout: 17px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 24px;
+  --text-3xl: 28px;
+  --text-hero: 31.88px;
+
+  --leading-*: initial;
+  --leading-none: 100%;
+  --leading-tight: 110%;
+  --leading-snug: 120%;
+  --leading-copy: 130%;
+
+  --tracking-*: initial;
+  --tracking-eyebrow: 1.6px;
+  --tracking-copy: 0.6px;
+  --tracking-row: 0.005em;
+  --tracking-group: 0.03em;
+  --tracking-plan: -0.002em;
+  --tracking-finance: -0.05em;
+  --tracking-compare: 0.0025em;
+  --tracking-total: -0.0013em;
+  --tracking-fine: -0.06px;
+  --tracking-save: -0.02px;
+
+  /* Shape */
+  --radius-*: initial;
+  --radius-panel: 10px;
+  --radius-next: 7px;
+  --radius-checkout: 4px;
+  --radius-finance: 3px;
+
+  /* Widths */
+  --container-shell: 1230px;
+  --container-desktop: 1196px;
+  --container-builder: 768px;
+}
+
+@custom-variant tab (@media (width >= 48rem) and (width < 75rem));
+
+@layer base {
+  html {
+    color-scheme: light;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-g400);
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  @media (width >= 75rem) {
+    html {
+      scrollbar-gutter: stable both-edges;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
